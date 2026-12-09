@@ -156,10 +156,11 @@ end
 
 ## Plots
 
-Mocca draws its plots with [Makie](https://docs.makie.org). Each plot
-function returns a figure, which shows in VS Code's plot pane or a notebook.
-From a terminal, save it to a file instead: add CairoMakie to your
-environment (see [Installation](@ref)) and use `save`:
+Mocca draws its plots with [CairoMakie](https://docs.makie.org), which has
+to be loaded first: add it to your environment (see [Installation](@ref)) and
+run `using CairoMakie`. Each plot function returns a figure, which shows in
+VS Code's plot pane or a notebook. From a terminal, save it to a file instead
+with `save`:
 
 ```julia
 using CairoMakie

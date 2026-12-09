@@ -34,6 +34,7 @@ started](getting_started.md). The same process is ready-made as
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # 1. The flowsheet
 # Two beds, each with a feed, a product and an extract device, and a link

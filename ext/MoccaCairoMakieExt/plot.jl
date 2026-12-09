@@ -45,16 +45,7 @@ function prettyVarNames(vars::Vector{Symbol})
 end
 
 
-"""
-    plot_cell(states, model, timesteps, cell)
-
-History of every variable of `cell` of a bed through time, one panel per
-variable, such as the outlet (`cell = ncells`, the top of the bed) or the feed
-end (`cell = 1`). `states` belong to the bed alone: for a process, pass
-`[s[:Bed] for s in result.states]`, with `model` the bed (`process.flowsheet[:Bed]`)
-and the `timesteps` of the result.
-"""
-function plot_cell(states, model, timesteps, cell)
+function Plotting.plot_cell(states, model, timesteps, cell)
 
     pvars = model.primary_variables.keys
     comp_names = model.system.component_names
@@ -96,14 +87,7 @@ function plot_cell(states, model, timesteps, cell)
 end
 
 
-"""
-    plot_state(state, model)
-
-Every variable along a bed at one time, one panel per variable. `state` is the
-state of the bed alone, such as `result.states[end][:Bed]` at the end of a
-simulation, and `model` the bed (`process.flowsheet[:Bed]`).
-"""
-function plot_state(state, model)
+function Plotting.plot_state(state, model)
 
     pvars = model.primary_variables.keys
     comp_names = model.system.component_names
@@ -143,18 +127,7 @@ function plot_state(state, model)
     return f
 end
 
-function plot_outlet(case, states, timesteps_out)
-
-    # Convenience function to plot outlet cell variables over time
-
-    outlet_cell = size(states[1][:y][1,:],1)
-    f_outlet = plot_cell(states, case.model, timesteps_out, outlet_cell);
-
-    return f_outlet
-end
-
-
-function plot_optimization_history(dict_parameters::Jutul.DictParameters;
+function Plotting.plot_optimization_history(dict_parameters::Jutul.DictParameters;
     yscale = log10,
     ylabel = "Objective error"
 )
@@ -176,16 +149,7 @@ function plot_optimization_history(dict_parameters::Jutul.DictParameters;
     return f
 end
 
-"""
-    plot_cell_comparison(runs, model, cell; component = 1)
-
-Overlay the history of `cell` in several simulations of the same unit, one
-panel per primary variable. `runs` is a vector of `label => (states,
-timesteps)`, where `states` belong to that unit alone (for a flowsheet, pass
-`[s[:Bed] for s in states]`). For variables with one value per component only
-`component` is shown.
-"""
-function plot_cell_comparison(runs, model, cell; component = 1)
+function Plotting.plot_cell_comparison(runs, model, cell; component = 1)
     curves = map(runs) do (label, (states, timesteps))
         t = Float64.(cumsum(timesteps))
         label => (t, symb -> [_component_value(s[symb], component, cell) for s in states])
@@ -193,13 +157,7 @@ function plot_cell_comparison(runs, model, cell; component = 1)
     return _comparison_figure(model, curves, L"t\; [s]", component)
 end
 
-"""
-    plot_state_comparison(states, model; component = 1)
-
-Overlay profiles along the column from several states of the same unit.
-`states` is a vector of `label => state`.
-"""
-function plot_state_comparison(states, model; component = 1)
+function Plotting.plot_state_comparison(states, model; component = 1)
     x = model.data_domain[:cell_centroids][1, :]
     curves = map(states) do (label, state)
         label => (x, symb -> [_component_value(state[symb], component, c) for c in eachindex(x)])
@@ -237,15 +195,7 @@ function _comparison_figure(model, curves, xlabel, component)
     return f
 end
 
-"""
-    plot_flowsheet_streams(states, model, timesteps; stages = nothing, component = 1)
-
-Molar flow through each flow device of a flowsheet (positive from inlet to
-outlet), and the mole fraction of `component` in each stream while it flows.
-With `stages` (as passed to `setup_schedule`), the stages of each cycle are
-shaded.
-"""
-function plot_flowsheet_streams(states, model::Jutul.MultiModel, timesteps;
+function Plotting.plot_flowsheet_streams(states, model::Jutul.MultiModel, timesteps;
         stages = nothing,
         component = 1,
         devices = [k for (k, m) in pairs(model.models) if m isa FlowDeviceModel],
@@ -294,18 +244,7 @@ function _shade_stages!(ax, stages, t_end, colors)
     return ax
 end
 
-"""
-    plot_profiles(states, timesteps, model, times; labels, unit = nothing, components = all)
-
-Profiles along a bed at the given `times` [s], measured from the start of
-`states`: the gas mole fraction of each of `components` (top row) and its
-loading (bottom row). For a dual-site Langmuir isotherm the loading is shown
-relative to the component's saturation capacity `qsb + qsd`, as in the bed
-profile figures of Haghpanah et al. and Krishnamurthy et al. For flowsheet
-states, `unit` names the bed and `model` is the bed's model. Each time uses the
-last state at or before it.
-"""
-function plot_profiles(states, timesteps, model, times;
+function Plotting.plot_profiles(states, timesteps, model, times;
         labels = ["t = $(round(t, digits = 1)) s" for t in times],
         unit = nothing,
         components = eachindex(model.system.component_names))
