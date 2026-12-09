@@ -8,7 +8,6 @@ module Legacy
 import Jutul
 using StaticArrays
 using JSON
-using Parameters
 using ..Framework, ..Interface
 
 export adsorptionConstants, ConstantsStruct, convert_constants, export_cell_results,
