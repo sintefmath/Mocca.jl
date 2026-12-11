@@ -55,12 +55,16 @@ function mocca_modules()
         x = isdefined(Mocca, n) ? getfield(Mocca, n) : nothing
         x isa Module && x !== Mocca && parentmodule(x) === Mocca && push!(mods, x)
     end
+    # The plotting extension, which runtests.jl loads with CairoMakie
+    ext = Base.get_extension(Mocca, :MoccaCairoMakieExt)
+    isnothing(ext) || push!(mods, ext)
     return mods
 end
 
 @testset "Every name used in Mocca's modules resolves" begin
     mods = mocca_modules()
     @test Mocca.Operation in mods && Mocca.Units in mods
+    @test Base.get_extension(Mocca, :MoccaCairoMakieExt) in mods
     missing_names = unresolved_globals(mods)
     for (mod, name, location) in sort!(collect(missing_names); by = string)
         @error "$mod.$name is not defined, but is used at $location"

@@ -26,7 +26,10 @@ layers underneath are open for new units, steps and physics.
 
 Beside the layers, `Mocca.Units` (`src/Units.jl`) holds the unit conversions,
 `Mocca.Legacy` (`src/legacy`) reads Mocca 0.1 inputs and `Mocca.Plotting`
-(`src/plotting`) draws the results. Each folder is named after its module.
+(`src/plotting`) declares the plot functions. Their methods are in the package
+extension `MoccaCairoMakieExt` (`ext/`), which Julia loads when CairoMakie is
+loaded, so Mocca itself doesn't depend on CairoMakie. Each folder is named
+after its module.
 
 A module brings in the layers it builds on whole, with `using ..Balances`, and
 exports what the layers above use. Only helpers whose names start with `_` are

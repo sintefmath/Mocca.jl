@@ -9,6 +9,7 @@
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # Gas, adsorbent and column
 # The gas, adsorbent and column of the paper; the

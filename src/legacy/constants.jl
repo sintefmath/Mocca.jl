@@ -1,7 +1,7 @@
 abstract type ConstantsStruct end
 abstract type InfoStruct end
 
-@with_kw struct HaghpanahConstants{RealT} <: ConstantsStruct
+Base.@kwdef struct HaghpanahConstants{RealT} <: ConstantsStruct
     molecularMassOfCO2::RealT = 44.01e-3 # kg / mole
     molecularMassOfN2::RealT = 28e-3 # kg/mole
     R::RealT = 8.3144598 # J⋅mol^−1⋅K^−1. 
@@ -85,7 +85,7 @@ abstract type InfoStruct end
 
 end
 
-@with_kw mutable struct adsorptionConstants{N, RealT} <: ConstantsStruct
+Base.@kwdef mutable struct adsorptionConstants{N, RealT} <: ConstantsStruct
 
     "Component names"
     component_names::Vector{String}
@@ -191,7 +191,7 @@ end
 
 
 
-@with_kw mutable struct processInfo <: InfoStruct
+Base.@kwdef mutable struct processInfo <: InfoStruct
 
     # Process specification
     stage_types::Vector{String}
