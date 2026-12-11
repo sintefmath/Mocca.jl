@@ -26,7 +26,7 @@ test = ["CairoMakie", "Test", "Statistics"]
 [compat]
 CairoMakie = "0.15"
 JSON = "1.4.0"
-Jutul = "0.4.29 - 0.5.2"
+Jutul = "0.4.29 - 0.5.8"
 StaticArrays = "1.9.16"
 LinearAlgebra = "1"
 Statistics = "1"
