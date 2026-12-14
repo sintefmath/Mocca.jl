@@ -345,14 +345,13 @@ end
 Jutul.devectorize_force(f::_DeviceForce, model::FlowDeviceModel, X, meta, name, variant) = _force_from(f, X)
 
 # Jutul's generic loops over a model's forces store a length for every force
-# but look the lengths up by a counter that skips absent forces, and a
-# MultiModel passes each submodel the whole vector. A device's law is always
-# present while its port conditions often are not, so devices do the loops
-# themselves, starting at the device's offset within the vector. A MultiModel
-# devectorises each submodel from its own slice of the vector, with no offset;
-# test/gradients.jl checks both conventions, which these methods rely on.
-# The proper fix is in Jutul's loops; until then, _check_force_layout stops
-# with an error, rather than giving wrong gradients, if Jutul changes either.
+# but look the lengths up by a counter that skips absent forces. A device's law
+# is always present while its port conditions often are not, so devices do the
+# loops themselves. A MultiModel vectorises each submodel into its own slice of
+# the vector (since Jutul 0.5.9) and devectorises it from that slice, with no
+# offset; test/gradients.jl checks these conventions, which these methods rely
+# on. The proper fix is in Jutul's loops; until then, the checks below stop
+# with an error, rather than giving wrong gradients, if Jutul changes them.
 function _check_force_layout(config, forces, X = nothing, offset = 0)
     length(config.lengths) == length(forces) ||
         error("Jutul's force vectorisation config has $(length(config.lengths)) lengths for $(length(forces)) device forces; " *
@@ -367,7 +366,10 @@ end
 
 function Jutul.vectorize_forces!(v, model::FlowDeviceModel, config, forces; update_config = false)
     _check_force_layout(config, forces)
-    offset = first(config.offsets) - 1
+    length(v) == sum(config.lengths) ||
+        error("Jutul passed a device a force vector of length $(length(v)) for its $(sum(config.lengths)) values; " *
+            "Mocca's device methods (src/devices/device.jl) expect the device's own slice and need updating for this Jutul version")
+    offset = 0
     for (i, (k, f)) in enumerate(pairs(forces))
         n = config.lengths[i]
         (isnothing(f) || isnothing(config.targets[k])) && continue
