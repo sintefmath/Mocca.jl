@@ -20,6 +20,7 @@ is `1e4` (Pa) and `-36.64kJ_per_mol` is `-36640.0` (J/mol).
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # 1. The gas and the feed
 # Components are known by name. Their molar masses, heat capacities and

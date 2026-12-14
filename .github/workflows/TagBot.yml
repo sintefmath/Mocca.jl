@@ -13,3 +13,11 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ssh: ${{ secrets.DOCUMENTER_KEY }}
+          # Publish the release notes given to JuliaRegistrator as they are,
+          # without TagBot's own heading and lists of pull requests and issues.
+          changelog: |
+            {% if custom %}
+            {{ custom }}
+            {% elif compare_url %}
+            **Full Changelog**: {{ compare_url }}
+            {% endif %}

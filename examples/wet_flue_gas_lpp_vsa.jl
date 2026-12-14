@@ -29,6 +29,7 @@ previous adsorption step.
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # 1. Gas and adsorbent
 #

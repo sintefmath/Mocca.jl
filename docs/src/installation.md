@@ -37,8 +37,11 @@ Pkg.add("CairoMakie")
     `read_process`, `Process` or `cyclic_steady_state`, so install from GitHub
     as above until the next release.
 
-CairoMakie is only needed to save plots to files and to run the examples that
-draw their own figures.
+CairoMakie draws Mocca's plots. The plot functions, such as `plot_cell`, work
+once it is loaded: run `using CairoMakie` as well as `using Mocca`. Mocca runs
+without it if you don't need plots. CairoMakie also exports `Cycle` and
+`connect!`, so with both loaded by `using`, write Mocca's as `Mocca.Cycle` and
+`Mocca.connect!`.
 
 The next time you start Julia in the folder with `julia --project=.`, the
 packages are there.

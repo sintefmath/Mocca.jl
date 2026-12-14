@@ -3,6 +3,9 @@ using Mocca
 using Jutul
 using LinearAlgebra
 using StaticArrays
+# Loads Mocca's plotting extension. `import`, as CairoMakie also exports
+# `Cycle` and `connect!`
+import CairoMakie
 
 include("haghpanah_cases.jl")
 

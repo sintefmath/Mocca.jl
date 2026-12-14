@@ -23,6 +23,7 @@ CO₂ from a flue gas of 15% CO₂ in N₂ on zeolite 13X:
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # 1. Read a process from the library
 # The library holds the processes and adsorbents of published studies:

@@ -1,6 +1,7 @@
 using Test
 using Mocca
 using Jutul
+import CairoMakie
 
 @testset "Device laws and profiles" begin
     R = Mocca.GAS_CONSTANT
@@ -188,10 +189,10 @@ end
     r, rq = simulate(p), simulate(q)
     bed = p.flowsheet[:Bed]
     runs = ["v_feed 0.37 m/s" => (unit_states(r.states), r.timesteps), "v_feed 0.3 m/s" => (unit_states(rq.states), rq.timesteps)]
-    @test Mocca.plot_cell_comparison(runs, bed, 10) isa Mocca.Plotting.Figure
-    @test Mocca.plot_state_comparison(["v_feed 0.37 m/s" => r.states[end][:Bed], "v_feed 0.3 m/s" => rq.states[end][:Bed]], bed) isa Mocca.Plotting.Figure
-    @test Mocca.plot_flowsheet_streams(r.states, p.model, r.timesteps; stages = Mocca.stages(p)) isa Mocca.Plotting.Figure
-    @test Mocca.plot_flowsheet_streams(r.states, p.model, r.timesteps) isa Mocca.Plotting.Figure
+    @test Mocca.plot_cell_comparison(runs, bed, 10) isa CairoMakie.Figure
+    @test Mocca.plot_state_comparison(["v_feed 0.37 m/s" => r.states[end][:Bed], "v_feed 0.3 m/s" => rq.states[end][:Bed]], bed) isa CairoMakie.Figure
+    @test Mocca.plot_flowsheet_streams(r.states, p.model, r.timesteps; stages = Mocca.stages(p)) isa CairoMakie.Figure
+    @test Mocca.plot_flowsheet_streams(r.states, p.model, r.timesteps) isa CairoMakie.Figure
 end
 
 @testset "Stage time steps" begin

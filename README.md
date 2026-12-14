@@ -16,7 +16,7 @@ Temperature swing processes, for example for Direct Air Capture (DAC), are not y
 
 # Installation
 
-Install Julia 1.10 or later from [julialang.org](https://julialang.org/downloads/). In a folder for your work, start Julia with `julia --project=.` and add Mocca, and CairoMakie for saving plots:
+Install Julia 1.10 or later from [julialang.org](https://julialang.org/downloads/). In a folder for your work, start Julia with `julia --project=.` and add Mocca, and CairoMakie for plots:
 
 ```julia
 using Pkg

@@ -8,6 +8,7 @@
 import Jutul
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # The breakthrough
 # CO₂/N₂ fed at a constant interstitial velocity into an adiabatic column of

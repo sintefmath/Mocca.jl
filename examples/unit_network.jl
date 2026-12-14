@@ -20,6 +20,7 @@ law or step (see [Extending Mocca](@ref)).
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # 1. The process
 # `four_stage_vsa_process` builds the flowsheet and its cycle of steps. The

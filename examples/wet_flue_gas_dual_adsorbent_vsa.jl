@@ -37,6 +37,7 @@ stored effluent of the previous adsorption step.
 
 import Mocca
 using Mocca.Units
+using CairoMakie
 
 # # 1. Adsorbents
 #

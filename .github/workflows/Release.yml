@@ -1,0 +1,56 @@
+name: Release
+# A release is a pull request from a branch named release-X.Y.Z that sets the
+# version in Project.toml, with the release notes in its description (see
+# .github/scripts/release.py). `check` checks it on every push and edit.
+# Merging it makes `register` ask JuliaRegistrator to register the merge commit
+# in General; once General merges that, TagBot tags vX.Y.Z and publishes the
+# GitHub release with the same notes.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Number of a merged release pull request to register (again)
+        required: true
+concurrency:
+  group: release-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+jobs:
+  check:
+    if: >-
+      github.event_name == 'pull_request' && github.event.action != 'closed' &&
+      startsWith(github.head_ref, 'release-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the version and the release notes
+        run: python3 .github/scripts/release.py check "$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+  register:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'closed' && github.event.pull_request.merged &&
+       startsWith(github.head_ref, 'release-'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # comment on the merge commit
+      issues: write         # comment on the release pull request
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      # Registrator accepts commands from github-actions[bot], so the
+      # workflow's own token is enough.
+      - name: Ask JuliaRegistrator to register the merge commit
+        run: python3 .github/scripts/release.py register "$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
